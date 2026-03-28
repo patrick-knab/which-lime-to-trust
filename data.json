@@ -764,6 +764,21 @@
     "binary4": false,
     "modality": "Tabular",
     "domain": "Universal"
-  }
+  },
+
+  {
+      "title": "NDT-LIME",
+      "url": "https://arxiv.org/abs/2603.20919",
+      "category": "S, F, L",
+      "year": 2026,
+      "codeAvailable": true,
+      "codeUrl": "https://github.com/aymen20002005/lime_ndt/tree/main",
+      "binary1": false,
+      "binary2": true,
+      "binary3": true,
+      "binary4": false,
+      "modality": "Tabular",
+      "domain": "Universal"
+    }
 
 ]
