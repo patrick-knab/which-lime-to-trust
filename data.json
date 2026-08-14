@@ -779,6 +779,156 @@
       "binary4": false,
       "modality": "Tabular",
       "domain": "Universal"
-    }
+    },
+
+  {
+    "title": "CTGAN-LIME",
+    "url": "https://avestia.com/EECSS2024_Proceedings/files/paper/CIST/CIST_158.pdf",
+    "category": "L, S, F",
+    "year": 2024,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "Green LIME",
+    "url": "https://arxiv.org/abs/2502.12753",
+    "category": "E",
+    "year": 2025,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "ExpProof",
+    "url": "https://proceedings.mlr.press/v267/yadav25a.html",
+    "category": "I",
+    "year": 2025,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": true,
+    "modality": "General",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "gSMILE",
+    "url": "https://arxiv.org/abs/2505.21657",
+    "category": "L, F, I",
+    "year": 2025,
+    "codeAvailable": true,
+    "codeUrl": "https://github.com/Sara068/LLM-SMILE",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Text",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "L-XAIDS",
+    "url": "https://link.springer.com/article/10.1007/s10586-025-05326-9",
+    "category": "I",
+    "year": 2025,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Tabular",
+    "domain": "Cybersecurity"
+  },
+
+  {
+    "title": "LIME-LLM",
+    "url": "https://arxiv.org/abs/2601.11746",
+    "category": "L, F, I",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Text",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "Vivifying LIME",
+    "url": "https://arxiv.org/abs/2602.04841",
+    "category": "I, S",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": false,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Image",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "RoPE-LIME",
+    "url": "https://arxiv.org/abs/2602.06275",
+    "category": "L, E, F",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Text",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "MedLIME",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Magazine_MedLIME_A_Distribution-Aligned_and_Evidence-Supported_Framework_for_Medical_Saliency_Explanations_CVPR_2026_paper.html",
+    "category": "L, F, S",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": true,
+    "binary2": true,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Image",
+    "domain": "Healthcare"
+  },
+
+  {
+    "title": "CTGAN-MNLIME",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0957417426008602",
+    "category": "L, S, F",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Sustainability"
+  }
 
 ]
