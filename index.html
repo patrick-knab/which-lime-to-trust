@@ -253,7 +253,7 @@
 
     .landscape { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
     .landscape p { color: var(--muted); }
-    .landscape-table { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-strong); overflow: hidden; }
+    .landscape-table { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-strong); overflow-x: auto; }
     .landscape-table th, .landscape-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; }
     .landscape-table th { color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
     .landscape-table tr:last-child td { border-bottom: 0; }
@@ -264,6 +264,7 @@
 
     .contribute { padding: 74px 0; color: white; background: var(--teal-dark); }
     .contribute-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .citation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .contribute h2 { max-width: 540px; margin-bottom: 18px; color: white; }
     .contribute p { max-width: 550px; color: #c4d9d1; }
     .contribute .button { color: var(--teal-dark); background: white; }
@@ -300,6 +301,7 @@
 
     @media (max-width: 900px) {
       .hero-grid, .section-heading, .landscape, .contribute-grid { grid-template-columns: 1fr; gap: 32px; }
+      .citation-grid { grid-template-columns: 1fr; }
       .hero { padding-top: 60px; }
       .visual-card { min-height: 360px; }
       .issue-grid { grid-template-columns: repeat(3, 1fr); }
@@ -307,8 +309,8 @@
       .search-field { grid-column: 1 / -1; }
     }
     @media (max-width: 650px) {
-      .shell { width: min(100% - 30px, 1180px); }
-      .nav { min-height: 64px; }
+      .shell { width: calc(100% - 30px); }
+      .nav { min-height: 64px; gap: 12px; }
       .nav-links { display: none; }
       .status-pill { padding: 7px 9px; font-size: .62rem; }
       .acceptance .shell { align-items: flex-start; flex-direction: column; gap: 3px; }
@@ -336,6 +338,9 @@
       .pagination { align-self: stretch; justify-content: center; }
       .detail-grid { grid-template-columns: 1fr; }
       .contribute-grid { gap: 20px; }
+    }
+    @media (max-width: 420px) {
+      .status-pill { display: none; }
     }
   </style>
 </head>
@@ -472,7 +477,7 @@
     <section class="section" id="citation">
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">Cite the paper</p><h2 class="serif">Take the survey with you.</h2></div><p class="section-intro">Use either format below when referring to the survey or this research index.</p></div>
-        <div class="citation-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="citation-grid">
           <div class="principle" style="min-height:0"><span class="principle-number">BIBTEX</span><pre id="bibtexCitation" style="white-space:pre-wrap;overflow:auto;color:var(--muted);font: .78rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace">@inproceedings{knab2025lime,
   title={Which lime should i trust? concepts, challenges, and solutions},
   author={Knab, Patrick and Marton, Sascha and Schlegel, Udo and Bartelt, Christian},
