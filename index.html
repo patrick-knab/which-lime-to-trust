@@ -157,14 +157,6 @@
     .diagram-arrow::after { position: absolute; right: 0; top: -4px; border-width: 4px 0 4px 6px; border-style: solid; border-color: transparent transparent transparent var(--teal); content: ""; }
     .visual-caption { position: relative; z-index: 1; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 
-    .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .stat { padding: 22px 20px 22px 0; border-right: 1px solid var(--line); }
-    .stat:not(:first-child) { padding-left: 22px; }
-    .stat:last-child { border-right: 0; }
-    .stat strong { display: block; color: var(--teal); font-family: "Fraunces", Georgia, serif; font-size: 2.1rem; font-weight: 500; letter-spacing: -.04em; }
-    .stat span { color: var(--muted); font-size: .82rem; }
-
     .section { padding: 92px 0; }
     .section-heading { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: end; margin-bottom: 42px; }
     .section h2 { margin-bottom: 0; font-size: clamp(2.3rem, 4vw, 4rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
@@ -320,10 +312,6 @@
       .visual-diagram { gap: 7px; }
       .diagram-box { min-height: 70px; padding: 9px; }
       .diagram-box strong { font-size: .82rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat, .stat:not(:first-child) { padding: 16px 12px; border-bottom: 1px solid var(--line); }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat:nth-child(3), .stat:nth-child(4) { border-bottom: 0; }
       .section, .catalogue-section { padding: 64px 0; }
       .principles { grid-template-columns: 1fr; }
       .principle { min-height: 0; }
@@ -384,15 +372,6 @@
           <figure class="framework-figure"><img src="framework.png" alt="LIME framework overview showing feature generation, sample generation, feature attribution, and explanation representation"><figcaption>Figure 1. Illustration of the LIME explanation framework.</figcaption></figure>
           <p class="visual-caption">LIME fits an interpretable model around a single prediction. The catalogue tracks where that recipe is extended, challenged, or made more reliable.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="stats" aria-label="Catalogue statistics">
-      <div class="shell stats-grid">
-        <div class="stat"><strong id="statTotal">—</strong><span>papers indexed</span></div>
-        <div class="stat"><strong id="statCode">—</strong><span>with public code</span></div>
-        <div class="stat"><strong id="statModalities">—</strong><span>modalities represented</span></div>
-        <div class="stat"><strong id="statYears">—</strong><span>years of research</span></div>
       </div>
     </section>
 
@@ -522,14 +501,6 @@
         values.forEach((value) => { const option = document.createElement("option"); option.value = value; option.textContent = value; select.appendChild(option); });
       }
 
-      function updateStats() {
-        const years = state.all.map((item) => item.year);
-        $("#statTotal").textContent = state.all.length;
-        $("#statCode").textContent = state.all.filter((item) => item.codeAvailable).length;
-        $("#statModalities").textContent = uniqueSorted(state.all.map((item) => item.modality)).length;
-        $("#statYears").textContent = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "—";
-      }
-
       function populateFilters() {
         fillSelect("#issueFilter", uniqueSorted(state.all.flatMap((item) => String(item.category || "").split(",").map((value) => value.trim()).filter(Boolean))));
         fillSelect("#modalityFilter", uniqueSorted(state.all.map((item) => item.modality).filter(Boolean)));
@@ -627,7 +598,7 @@
 
       function renderLandscape() { const grouped = {}; state.all.forEach((item) => { grouped[item.modality] ||= {}; grouped[item.modality][item.domain] ||= 0; grouped[item.modality][item.domain] += 1; }); $("#landscapeBody").innerHTML = Object.entries(grouped).sort().map(([modality, domains]) => `<tr><td><strong>${escapeHtml(modality)}</strong></td><td>${Object.entries(domains).map(([domain, count]) => `<button class="landscape-filter" type="button" data-modality="${escapeHtml(modality)}" data-domain="${escapeHtml(domain)}" aria-label="Show ${count} ${escapeHtml(modality)} papers in ${escapeHtml(domain)}">${escapeHtml(domain)} · ${count}</button>`).join("")}</td><td><span class="count-badge">${Object.values(domains).reduce((sum, count) => sum + count, 0)}</span></td></tr>`).join(""); }
 
-      async function init() { $("#yearSpan").textContent = new Date().getFullYear(); try { const response = await fetch(DATA_URL, { cache: "no-cache" }); if (!response.ok) throw new Error(`Could not load ${DATA_URL}`); state.all = await response.json(); populateFilters(); updateStats(); renderLandscape(); bindEvents(); applyFilters(); } catch (error) { $("#resultSummary").textContent = "The catalogue could not be loaded."; $("#emptyState").hidden = false; $("#emptyState").innerHTML = `<strong>Data unavailable.</strong><span>${escapeHtml(error.message)}</span>`; } }
+      async function init() { $("#yearSpan").textContent = new Date().getFullYear(); try { const response = await fetch(DATA_URL, { cache: "no-cache" }); if (!response.ok) throw new Error(`Could not load ${DATA_URL}`); state.all = await response.json(); populateFilters(); renderLandscape(); bindEvents(); applyFilters(); } catch (error) { $("#resultSummary").textContent = "The catalogue could not be loaded."; $("#emptyState").hidden = false; $("#emptyState").innerHTML = `<strong>Data unavailable.</strong><span>${escapeHtml(error.message)}</span>`; } }
       init();
     })();
   </script>
