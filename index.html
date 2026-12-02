@@ -270,8 +270,6 @@
     .suggestion-form .form-intro { margin-bottom: 20px; }
     .suggestion-form .form-help { margin: -7px 0 13px; }
     .suggestion-form .form-field { margin-bottom: 13px; }
-    .suggestion-form fieldset { margin: 20px 0; padding: 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; }
-    .suggestion-form legend { padding: 0 7px; color: white; font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; }
     .suggestion-form label { display: block; margin: 0 0 5px; color: #c4d9d1; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .suggestion-form input, .suggestion-form textarea, .suggestion-form select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; color: white; background: #245c53; }
     .suggestion-form select option { color: white; background: #245c53; }
@@ -455,30 +453,19 @@
 
     <section class="contribute" id="contribute">
       <div class="shell contribute-grid">
-        <div><p class="eyebrow" style="color:#9ed2c1">04 / Contribute</p><h2 class="serif">Know a LIME method we should include?</h2><p>Authors can submit the exact fields used by the catalogue taxonomy: publication, modality, domain, issues addressed, LIME components changed, and code availability.</p><a class="button" href="#suggestionForm">Submit a taxonomy record ↓</a></div>
+        <div><p class="eyebrow" style="color:#9ed2c1">04 / Contribute</p><h2 class="serif">Know a LIME method we should include?</h2><p>Authors can submit a short taxonomy record with the exact fields used in the catalogue.</p><a class="button" href="#suggestionForm">Submit a method ↓</a></div>
         <div><form class="suggestion-form" id="suggestionForm" action="https://formspree.io/f/mblgjzng" method="POST">
-          <h3>Submit a taxonomy record</h3>
-          <p class="form-intro">Complete each field from the paper. This supplies every value needed for a catalogue entry.</p>
-          <fieldset><legend>Method</legend>
-            <div class="form-field"><label for="methodName">Method name / acronym</label><input id="methodName" name="method_name" type="text" required></div>
-            <div class="form-field"><label for="paperUrl">Paper URL</label><input id="paperUrl" name="paper_url" type="url" placeholder="DOI, proceedings page, or full paper" required></div>
-            <div class="form-field"><label for="publicationYear">Publication year</label><input id="publicationYear" name="year" type="number" min="1900" max="2100" required></div>
-          </fieldset>
-          <fieldset><legend>Catalogue taxonomy</legend>
-            <div class="form-field"><label for="modality">Modality</label><select id="modality" name="modality" multiple size="5" required aria-describedby="modalityHelp"><option>Tabular</option><option>Image</option><option>Text</option><option>Time Series</option><option>Audio</option><option>Graph</option><option>Multimodal</option><option>General framework</option></select><p class="form-help" id="modalityHelp">Select every supported modality. On desktop, use Command or Control to select more than one.</p></div>
-            <div class="form-field"><label for="domain">Application domain</label><input id="domain" name="domain" type="text" placeholder="e.g. Healthcare, Finance, or Universal" required></div>
-            <div class="form-field"><label for="issues">Issues addressed</label><select id="issues" name="issues" multiple size="5" required aria-describedby="issuesHelp"><option value="L">L — Locality</option><option value="F">F — Fidelity</option><option value="I">I — Interpretability</option><option value="S">S — Stability</option><option value="E">E — Efficiency</option></select><p class="form-help" id="issuesHelp">Select every issue the method directly addresses; reported metrics alone are insufficient.</p></div>
-            <div class="form-field"><label for="featureGeneration">Feature generation changed?</label><select id="featureGeneration" name="feature_generation_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
-            <div class="form-field"><label for="sampleGeneration">Sample generation changed?</label><select id="sampleGeneration" name="sample_generation_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
-            <div class="form-field"><label for="featureAttribution">Feature attribution, weighting, or surrogate fitting changed?</label><select id="featureAttribution" name="feature_attribution_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
-            <div class="form-field"><label for="explanationRepresentation">Explanation representation changed?</label><select id="explanationRepresentation" name="explanation_representation_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
-          </fieldset>
-          <fieldset><legend>Code and evidence</legend>
-            <div class="form-field"><label for="codeStatus">Public implementation</label><select id="codeStatus" name="code_status" required><option value="" disabled selected>Select one</option><option>Yes, author-maintained public code</option><option>Yes, public code from another source</option><option>No public code</option><option>Not stated in the paper</option></select></div>
-            <div class="form-field"><label for="codeUrl">Code repository URL or “Not available”</label><input id="codeUrl" name="code_url" type="text" placeholder="https://… or Not available" required></div>
-            <div class="form-field"><label for="evidence">Taxonomy evidence</label><textarea id="evidence" name="evidence" placeholder="Briefly state the mechanism and give the paper section or page that supports your issue and component choices." required></textarea></div>
-          </fieldset>
-          <button class="button" type="submit">Submit taxonomy record ↗</button>
+          <h3>Submit a method</h3>
+          <p class="form-intro">Complete these eight fields to create a catalogue record.</p>
+          <div class="form-field"><label for="methodName">Method name</label><input id="methodName" name="method_name" type="text" required></div>
+          <div class="form-field"><label for="paperUrl">Paper URL</label><input id="paperUrl" name="paper_url" type="url" placeholder="DOI, proceedings page, or full paper" required></div>
+          <div class="form-field"><label for="publicationYear">Publication year</label><input id="publicationYear" name="year" type="number" min="1900" max="2100" required></div>
+          <div class="form-field"><label for="issues">Issues addressed</label><input id="issues" name="issues" type="text" placeholder="L locality, F fidelity, I interpretability, S stability, E efficiency" required><p class="form-help">Enter the applicable letters, separated by commas; for example: L, F.</p></div>
+          <div class="form-field"><label for="componentsChanged">LIME components changed</label><input id="componentsChanged" name="components_changed" type="text" placeholder="1 feature generation, 2 sample generation, 3 attribution/surrogate, 4 representation" required><p class="form-help">Enter the changed numbers, separated by commas; for example: 2, 3.</p></div>
+          <div class="form-field"><label for="modality">Modality</label><input id="modality" name="modality" type="text" placeholder="e.g. Tabular, Image, Text" required></div>
+          <div class="form-field"><label for="domain">Domain</label><input id="domain" name="domain" type="text" placeholder="e.g. Healthcare or Universal" required></div>
+          <div class="form-field"><label for="code">Public code</label><input id="code" name="code" type="text" placeholder="Repository URL, or write No public code" required></div>
+          <button class="button" type="submit">Submit method ↗</button>
         </form></div>
       </div>
     </section>
