@@ -266,10 +266,17 @@
     .contribution-item span { color: #9ed2c1; font-weight: 700; }
     .suggestion-form { padding: 22px; border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-md); background: rgba(255,255,255,.06); }
     .suggestion-form h3 { margin-bottom: 16px; color: white; font-family: "Fraunces", Georgia, serif; font-size: 1.45rem; font-weight: 500; }
+    .suggestion-form .form-intro, .suggestion-form .form-help { color: #c4d9d1; font-size: .82rem; }
+    .suggestion-form .form-intro { margin-bottom: 20px; }
+    .suggestion-form .form-help { margin: -7px 0 13px; }
+    .suggestion-form .form-field { margin-bottom: 13px; }
+    .suggestion-form fieldset { margin: 20px 0; padding: 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; }
+    .suggestion-form legend { padding: 0 7px; color: white; font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; }
     .suggestion-form label { display: block; margin: 0 0 5px; color: #c4d9d1; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .suggestion-form input, .suggestion-form textarea { width: 100%; margin-bottom: 13px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; color: white; background: rgba(255,255,255,.1); }
+    .suggestion-form input, .suggestion-form textarea, .suggestion-form select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; color: white; background: #245c53; }
+    .suggestion-form select option { color: white; background: #245c53; }
     .suggestion-form input::placeholder, .suggestion-form textarea::placeholder { color: #a9c4ba; }
-    .suggestion-form textarea { min-height: 82px; resize: vertical; }
+    .suggestion-form textarea { min-height: 92px; resize: vertical; }
     .suggestion-form .button { width: 100%; border: 0; }
 
     .site-footer { padding: 27px 0; color: var(--muted); font-size: .82rem; }
@@ -448,8 +455,41 @@
 
     <section class="contribute" id="contribute">
       <div class="shell contribute-grid">
-        <div><p class="eyebrow" style="color:#9ed2c1">04 / Keep it open</p><h2 class="serif">Have a paper the index should know about?</h2><p>Suggest a new method, correction, or code link. Your note goes to the paper maintainers for review.</p><a class="button" href="#suggestionForm">Send a suggestion ↓</a></div>
-        <div><div class="contribution-list"><div class="contribution-item"><span>→</span><span>New papers</span> Add a method or extension missing from the index.</div><div class="contribution-item"><span>→</span><span>Corrections</span> Flag a wrong link, year, category, or capability.</div><div class="contribution-item"><span>→</span><span>Reproducibility</span> Share a public repository or implementation detail.</div></div><form class="suggestion-form" id="suggestionForm" action="https://formspree.io/f/mblgjzng" method="POST"><h3>Suggest a paper</h3><label for="suggestionTitle">Paper title</label><input id="suggestionTitle" name="title" type="text" placeholder="e.g. A more stable LIME" required><label for="suggestionUrl">Paper link</label><input id="suggestionUrl" name="url" type="url" placeholder="https://..." required><label for="suggestionNote">What should we know?</label><textarea id="suggestionNote" name="note" placeholder="Add a correction, category, or code link"></textarea><button class="button" type="submit">Submit for review ↗</button></form></div>
+        <div><p class="eyebrow" style="color:#9ed2c1">04 / Contribute</p><h2 class="serif">Know a LIME method we should include?</h2><p>Authors can submit a complete catalogue record using the form. Required fields cover the publication, classification, method changes, evidence, limitations, and code.</p><a class="button" href="#suggestionForm">Complete the submission form ↓</a></div>
+        <div><form class="suggestion-form" id="suggestionForm" action="https://formspree.io/f/mblgjzng" method="POST">
+          <h3>Submit a complete method record</h3>
+          <p class="form-intro">Complete every field from the paper. Cite the section, page, figure, or table that supports each taxonomy choice. Enter “Not stated” where the paper does not report information.</p>
+          <fieldset><legend>Publication</legend>
+            <div class="form-field"><label for="methodName">Method name / acronym</label><input id="methodName" name="method_name" type="text" required></div>
+            <div class="form-field"><label for="paperTitle">Paper title</label><input id="paperTitle" name="paper_title" type="text" required></div>
+            <div class="form-field"><label for="paperAuthors">Authors</label><input id="paperAuthors" name="authors" type="text" placeholder="All authors, in publication order" required></div>
+            <div class="form-field"><label for="publicationVenue">Venue / publisher</label><input id="publicationVenue" name="publication_venue" type="text" placeholder="Conference, journal, or preprint server" required></div>
+            <div class="form-field"><label for="publicationYear">Publication year</label><input id="publicationYear" name="year" type="number" min="1900" max="2100" required></div>
+            <div class="form-field"><label for="paperUrl">Primary paper URL</label><input id="paperUrl" name="paper_url" type="url" placeholder="DOI, proceedings page, or full paper" required></div>
+          </fieldset>
+          <fieldset><legend>Catalogue classification</legend>
+            <div class="form-field"><label for="modality">Modality</label><select id="modality" name="modality" multiple size="5" required aria-describedby="modalityHelp"><option>Tabular</option><option>Image</option><option>Text</option><option>Time Series</option><option>Audio</option><option>Graph</option><option>Multimodal</option><option>General framework</option></select><p class="form-help" id="modalityHelp">Select every supported modality. On desktop, use Command or Control to select more than one.</p></div>
+            <div class="form-field"><label for="domain">Application domain</label><input id="domain" name="domain" type="text" placeholder="e.g. Healthcare, Finance, or Universal" required></div>
+            <div class="form-field"><label for="issues">Issues addressed</label><select id="issues" name="issues" multiple size="5" required aria-describedby="issuesHelp"><option value="L">L — Locality</option><option value="F">F — Fidelity</option><option value="I">I — Interpretability</option><option value="S">S — Stability</option><option value="E">E — Efficiency</option></select><p class="form-help" id="issuesHelp">Select every issue the method directly addresses; reported metrics alone are insufficient.</p></div>
+            <div class="form-field"><label for="featureGeneration">Feature generation changed?</label><select id="featureGeneration" name="feature_generation_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
+            <div class="form-field"><label for="sampleGeneration">Sample generation changed?</label><select id="sampleGeneration" name="sample_generation_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
+            <div class="form-field"><label for="featureAttribution">Feature attribution, weighting, or surrogate fitting changed?</label><select id="featureAttribution" name="feature_attribution_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
+            <div class="form-field"><label for="explanationRepresentation">Explanation representation changed?</label><select id="explanationRepresentation" name="explanation_representation_changed" required><option value="" disabled selected>Select one</option><option>Yes</option><option>No</option></select></div>
+          </fieldset>
+          <fieldset><legend>Method evidence</legend>
+            <div class="form-field"><label for="methodDescription">What does the method change, and how?</label><textarea id="methodDescription" name="method_description" required></textarea></div>
+            <div class="form-field"><label for="classificationRationale">Why do the selected issues and component changes fit?</label><textarea id="classificationRationale" name="classification_rationale" placeholder="Connect each choice to a specific mechanism, rather than only a reported metric." required></textarea></div>
+            <div class="form-field"><label for="evidence">Evidence in the paper</label><textarea id="evidence" name="evidence" placeholder="List supporting section, page, figure, or table numbers." required></textarea></div>
+            <div class="form-field"><label for="limitations">Limitations or assumptions</label><textarea id="limitations" name="limitations" required></textarea></div>
+          </fieldset>
+          <fieldset><legend>Reproducibility and contact</legend>
+            <div class="form-field"><label for="codeStatus">Public implementation</label><select id="codeStatus" name="code_status" required><option value="" disabled selected>Select one</option><option>Yes, author-maintained public code</option><option>Yes, public code from another source</option><option>No public code</option><option>Not stated in the paper</option></select></div>
+            <div class="form-field"><label for="codeUrl">Code repository URL or “Not available”</label><input id="codeUrl" name="code_url" type="text" placeholder="https://… or Not available" required></div>
+            <div class="form-field"><label for="submitterName">Submitting author / contact name</label><input id="submitterName" name="submitter_name" type="text" required></div>
+            <div class="form-field"><label for="submitterEmail">Contact email</label><input id="submitterEmail" name="submitter_email" type="email" required></div>
+          </fieldset>
+          <button class="button" type="submit">Submit complete record ↗</button>
+        </form></div>
       </div>
     </section>
 

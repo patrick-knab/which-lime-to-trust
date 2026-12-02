@@ -35,7 +35,7 @@
     "codeUrl": "https://github.com/rashidrao-pk/lime_stratified",
     "binary1": false,
     "binary2": true,
-    "binary3": true,
+    "binary3": false,
     "binary4": false,
     "modality": "Image",
     "domain": "Universal"
@@ -929,6 +929,141 @@
     "binary4": false,
     "modality": "Tabular",
     "domain": "Sustainability"
+  },
+
+  {
+    "title": "Tilia",
+    "url": "https://doi.org/10.1145/3746252.3761130",
+    "category": "S, F",
+    "year": 2025,
+    "codeAvailable": true,
+    "codeUrl": "https://github.com/neur1n/tilia",
+    "binary1": true,
+    "binary2": false,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Tabular, Text",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "MindfulLIME",
+    "url": "https://arxiv.org/abs/2503.20758",
+    "category": "S",
+    "year": 2025,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": false,
+    "binary4": false,
+    "modality": "Image",
+    "domain": "Healthcare"
+  },
+
+  {
+    "title": "CVAE-LIME",
+    "url": "https://doi.org/10.1109/ACCESS.2025.3553505",
+    "category": "L, F, I",
+    "year": 2025,
+    "codeAvailable": true,
+    "codeUrl": "https://github.com/YasuiDaisuke/CVAE-LIME",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "JointLIME",
+    "url": "https://doi.org/10.1111/risa.17679",
+    "category": "F, I",
+    "year": 2025,
+    "codeAvailable": true,
+    "codeUrl": "https://github.com/yujiachen02/JointLIME",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Time Series",
+    "domain": "Finance"
+  },
+
+  {
+    "title": "AKDE-LIME",
+    "url": "https://doi.org/10.1080/08839514.2026.2640686",
+    "category": "S",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": false,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "PL-LIME",
+    "url": "https://proceedings.mlr.press/v306/wang26as.html",
+    "category": "S, F, I",
+    "year": 2026,
+    "codeAvailable": true,
+    "codeUrl": "https://github.com/goug96/pl-lime",
+    "binary1": false,
+    "binary2": false,
+    "binary3": true,
+    "binary4": true,
+    "modality": "Tabular",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "HF-LIME",
+    "url": "https://arxiv.org/abs/2512.05556",
+    "category": "L, F",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": true,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Universal"
+  },
+
+  {
+    "title": "CoLIME",
+    "url": "https://doi.org/10.3390/app16010119",
+    "category": "L, S, F",
+    "year": 2026,
+    "codeAvailable": false,
+    "codeUrl": "",
+    "binary1": false,
+    "binary2": true,
+    "binary3": false,
+    "binary4": false,
+    "modality": "Tabular",
+    "domain": "Cybersecurity"
+  },
+
+  {
+    "title": "CLIME",
+    "url": "https://doi.org/10.1609/aaai.v36i8.20805",
+    "category": "L, F",
+    "year": 2022,
+    "codeAvailable": true,
+    "codeUrl": "https://gitlab.com/Shrotri/clime",
+    "binary1": false,
+    "binary2": true,
+    "binary3": false,
+    "binary4": false,
+    "modality": "Tabular, Image, Text",
+    "domain": "Universal"
   }
 
 ]

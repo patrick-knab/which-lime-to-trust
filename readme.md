@@ -15,6 +15,8 @@ Live webpage: [patrick-knab.github.io/which-lime-to-trust/](https://patrick-knab
 - **Paper Suggestion Form:** A form for users to submit new paper suggestions via Formspree.
 - **Citation Section:** Provides citation details in both BibTeX and plain text formats with copy-to-clipboard functionality.
 
+The catalogue contains **76 methods**, including CLIME (2022). See the [research notes](research-update-2026-11-13.md) for classification rationale and primary sources; the November 2026 update notes document the eight additions from that update.
+
 ---
 
 ## Repository Structure
