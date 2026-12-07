@@ -1062,7 +1062,7 @@
     "binary2": true,
     "binary3": false,
     "binary4": false,
-    "modality": "Tabular, Image, Text",
+    "modality": "Tabular",
     "domain": "Universal"
   }
 

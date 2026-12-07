@@ -269,7 +269,7 @@
     .suggestion-form h3, .suggestion-form .form-intro, .suggestion-form .button, .suggestion-form .form-field.wide { grid-column: 1 / -1; }
     .suggestion-form .form-intro, .suggestion-form .form-help { color: #c4d9d1; font-size: .78rem; }
     .suggestion-form .form-intro { margin-bottom: 20px; }
-    .suggestion-form .form-help { margin: -7px 0 13px; }
+    .suggestion-form .form-help { margin: 6px 0 0; line-height: 1.45; }
     .suggestion-form .form-field { margin-bottom: 13px; }
     .suggestion-form label { display: block; margin: 0 0 5px; color: #c4d9d1; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .suggestion-form input, .suggestion-form textarea, .suggestion-form select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; color: white; background: #245c53; }
@@ -463,11 +463,11 @@
           <div class="form-field"><label for="methodName">Method name</label><input id="methodName" name="method_name" type="text" required></div>
           <div class="form-field"><label for="publicationYear">Publication year</label><input id="publicationYear" name="year" type="number" min="1900" max="2100" required></div>
           <div class="form-field wide"><label for="paperUrl">Paper URL</label><input id="paperUrl" name="paper_url" type="url" placeholder="DOI, proceedings page, or full paper" required></div>
-          <div class="form-field"><label for="issues">Issues addressed</label><input id="issues" name="issues" type="text" placeholder="L locality, F fidelity, I interpretability, S stability, E efficiency" required><p class="form-help">Enter the applicable letters, separated by commas; for example: L, F.</p></div>
-          <div class="form-field"><label for="componentsChanged">LIME components changed</label><input id="componentsChanged" name="components_changed" type="text" placeholder="1 feature generation, 2 sample generation, 3 attribution/surrogate, 4 representation" required><p class="form-help">Enter the changed numbers, separated by commas; for example: 2, 3.</p></div>
+          <div class="form-field wide"><label for="issues">Issues addressed</label><input id="issues" name="issues" type="text" placeholder="e.g. L, F" required><p class="form-help">L locality · F fidelity · I interpretability · S stability · E efficiency</p></div>
+          <div class="form-field wide"><label for="componentsChanged">LIME components changed</label><input id="componentsChanged" name="components_changed" type="text" placeholder="e.g. 2, 3" required><p class="form-help">1 feature generation · 2 sample generation · 3 attribution / surrogate · 4 representation</p></div>
           <div class="form-field"><label for="modality">Modality</label><input id="modality" name="modality" type="text" placeholder="e.g. Tabular, Image, Text" required></div>
           <div class="form-field"><label for="domain">Domain</label><input id="domain" name="domain" type="text" placeholder="e.g. Healthcare or Universal" required></div>
-          <div class="form-field"><label for="code">Public code</label><input id="code" name="code" type="text" placeholder="Repository URL, or write No public code" required></div>
+          <div class="form-field wide"><label for="code">Public code</label><input id="code" name="code" type="text" placeholder="Repository URL, or “none”" required></div>
           <button class="button" type="submit">Submit method ↗</button>
         </form></div>
       </div>
